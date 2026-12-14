@@ -13,7 +13,9 @@ coherent subsystem. It bundles the two MCAL modules:
 ```
 Core/
  ├── Dwt/
+ │   └── Tests/ (UnitTests, IntegrationTests)
  ├── Itm/
+ │   └── Tests/ (UnitTests, IntegrationTests)
  └── CMakeLists.txt
 ```
 ---
@@ -23,6 +25,24 @@ Core/
 - Centralized system-level configuration
 - Optional version reporting
 - Consistent error propagation
+- Shared trace enable (`DEMCR.TRCENA`) - deinitialization of one module keeps
+  trace enabled while the other one is still in use
+
+---
+
+## 🧪 Tests
+
+The modules register host unit tests (RegMem + CMock) and integration tests on
+target, see `EmBi_Platform/CMake/UnitTesting` and
+`EmBi_Platform/CMake/IntegrationTesting`:
+```
+ctest --preset STM32C031x6_UnitTest -L "Dwt|Itm|Scb"
+ctest --preset STM32C031x6_IntegrationTest -L "Dwt|Itm|Scb"
+```
+
+On STM32C0 (Cortex-M0+) only Scb accesses hardware - Dwt and Itm keep the
+common API without the DWT counters and ITM, which ARMv6-M does not have (see
+their README).
 
 ---
 
