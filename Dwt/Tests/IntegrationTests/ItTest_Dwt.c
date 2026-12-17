@@ -143,7 +143,7 @@ void It_Dwt_Deinit_StopsCycleCounter( void )
 
 
 /**
- * \brief   Initialization with NULL configuration fails.
+ * \brief   Initialization with DWT_NULL_PTR configuration fails.
  *
  * \par Expected results
  * - DWT_REQUEST_ERROR.

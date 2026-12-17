@@ -95,7 +95,7 @@ measure the wait with the cycle counter instead of counting calls of their
    arithmetic, so one wrap-around of the counter is handled. The result is
    truncated (rounded down) to whole microseconds and saturates at 2^32 - 1.
    The function returns `DWT_REQUEST_ERROR` when the counter does not run or
-   the pointer is NULL.
+   the pointer is DWT_NULL_PTR.
 4. `Dwt_Get_CycleFrequency` returns the frequency of the counter (the core clock,
    HCLK) in Hz. It returns `DWT_REQUEST_ERROR` when the counter does not run.
 

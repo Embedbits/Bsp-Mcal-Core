@@ -149,15 +149,27 @@ itm_RequestState_t Itm_Init( itm_Config_t * const itmConfig )
             {
                 Itm_Set_TimestampEnable();
             }
+            else
+            {
+                /* No action required */
+            }
 
             if( ITM_FUNCTION_ACTIVE == itmConfig->SyncState )
             {
                 Itm_Set_SyncEnable();
             }
+            else
+            {
+                /* No action required */
+            }
 
             /* Configure trace bus ID and enable ITM */
             ITM->TCR |= ( ( ITM_TRACE_BUS_ID << ITM_TCR_TRACEBUSID_Pos ) & ITM_TCR_TRACEBUSID_Msk ) |
                         ITM_TCR_ITMENA_Msk;
+        }
+        else
+        {
+            /* Previous step failed */
         }
     }
     else
@@ -191,6 +203,10 @@ void Itm_Deinit( void )
     if( 0u == ( DWT->CTRL & ITM_DWT_COUNTERS_MSK ) )
     {
         DCB->DEMCR &= ~DCB_DEMCR_TRCENA_Msk;
+    }
+    else
+    {
+        /* No action required */
     }
 }
 
@@ -331,9 +347,15 @@ void Itm_Set_SyncDisable( void )
  */
 void Itm_Transmit_8b( itm_Port_t itmPort, uint8_t data )
 {
-    if( ITM_REQUEST_OK == Itm_Wait_PortReady( itmPort ) )
+    const itm_RequestState_t portState = Itm_Wait_PortReady( itmPort );
+
+    if( ITM_REQUEST_OK == portState )
     {
         ITM->PORT[ itmPort ].u8 = data;
+    }
+    else
+    {
+        /* No action required */
     }
 }
 
@@ -349,9 +371,15 @@ void Itm_Transmit_8b( itm_Port_t itmPort, uint8_t data )
  */
 void Itm_Transmit_16b( itm_Port_t itmPort, uint16_t data )
 {
-    if( ITM_REQUEST_OK == Itm_Wait_PortReady( itmPort ) )
+    const itm_RequestState_t portState = Itm_Wait_PortReady( itmPort );
+
+    if( ITM_REQUEST_OK == portState )
     {
         ITM->PORT[ itmPort ].u16 = data;
+    }
+    else
+    {
+        /* No action required */
     }
 }
 
@@ -367,9 +395,15 @@ void Itm_Transmit_16b( itm_Port_t itmPort, uint16_t data )
  */
 void Itm_Transmit_32b( itm_Port_t itmPort, uint32_t data )
 {
-    if( ITM_REQUEST_OK == Itm_Wait_PortReady( itmPort ) )
+    const itm_RequestState_t portState = Itm_Wait_PortReady( itmPort );
+
+    if( ITM_REQUEST_OK == portState )
     {
         ITM->PORT[ itmPort ].u32 = data;
+    }
+    else
+    {
+        /* No action required */
     }
 }
 
@@ -429,7 +463,9 @@ static itm_RequestState_t Itm_Set_SwoConfig( itm_FreqHz_t swoClk )
     itm_RequestState_t retState = ITM_REQUEST_ERROR;
     rcc_FreqHz_t       coreClk  = 0u;
 
-    if( RCC_REQUEST_OK == Rcc_Get_ClkBusClk( RCC_CLK_BUS_AHB1, &coreClk ) )
+    const rcc_RequestState_t clkState = Rcc_Get_ClkBusClk( RCC_CLK_BUS_AHB1, &coreClk );
+
+    if( RCC_REQUEST_OK == clkState )
     {
         /* Trace clock and asynchronous trace pin (TRACESWO) */
         LL_DBGMCU_EnableTraceClock();
@@ -441,12 +477,20 @@ static itm_RequestState_t Itm_Set_SwoConfig( itm_FreqHz_t swoClk )
         {
             prescaler = 1u;
         }
+        else
+        {
+            /* No action required */
+        }
 
         prescaler -= 1u;
 
         if( ITM_SWO_PRESCALER_MAX < prescaler )
         {
             prescaler = ITM_SWO_PRESCALER_MAX;
+        }
+        else
+        {
+            /* No action required */
         }
 
         TPI->ACPR = prescaler;
@@ -512,17 +556,19 @@ static itm_RequestState_t Itm_Wait_PortReady( itm_Port_t itmPort )
         ( 0u           != ( ITM->TCR & ITM_TCR_ITMENA_Msk )      ) &&
         ( 0u           != ( ITM->TER & ITM_PORT_MSK( itmPort ) ) )    )
     {
-        uint32_t timeout = ITM_TIMEOUT_RAW;
-
-        while( ( ITM_FLAG_INACTIVE == Itm_Get_PortReady( itmPort ) ) &&
-               ( 0u                <  timeout                     )    )
+        for( uint32_t iterationCnt = 0u; ITM_TIMEOUT_RAW >= iterationCnt; iterationCnt++ )
         {
-            timeout--;
-        }
+            const itm_FlagState_t portReady = Itm_Get_PortReady( itmPort );
 
-        if( ITM_FLAG_ACTIVE == Itm_Get_PortReady( itmPort ) )
-        {
-            retState = ITM_REQUEST_OK;
+            if( ITM_FLAG_ACTIVE == portReady )
+            {
+                retState = ITM_REQUEST_OK;
+                break;
+            }
+            else
+            {
+                /* Port FIFO is not free yet */
+            }
         }
     }
     else
