@@ -90,7 +90,7 @@ void Ut_Itm_Get_ModuleVersion_ReturnsVersion( void )
  *
  * \par Expected results
  * - ITM_REQUEST_OK, port 0, SWO 2 MHz, timestamp and sync inactive.
- * - NULL pointer: ITM_REQUEST_ERROR.
+ * - ITM_NULL_PTR pointer: ITM_REQUEST_ERROR.
  */
 void Ut_Itm_Get_DefaultConfig_ReturnsDefaults( void )
 {
@@ -103,7 +103,7 @@ void Ut_Itm_Get_DefaultConfig_ReturnsDefaults( void )
     TEST_ASSERT_EQUAL( ITM_FUNCTION_INACTIVE,              config.SyncState );
     TEST_ASSERT_EQUAL_UINT32( UT_ITM_DEFAULT_SWO_CLK_HZ,   config.SwoClk );
 
-    TEST_ASSERT_EQUAL( ITM_REQUEST_ERROR, Itm_Get_DefaultConfig( NULL ) );
+    TEST_ASSERT_EQUAL( ITM_REQUEST_ERROR, Itm_Get_DefaultConfig( ITM_NULL_PTR ) );
 }
 
 /* ============================ INITIALIZATION ============================== */
@@ -196,7 +196,7 @@ void Ut_Itm_Init_SwoClkOutOfRange_LimitsPrescaler( void )
 /**
  * \brief   Itm_Init() rejects invalid configuration.
  *
- * \details NULL configuration, invalid port, zero SWO clock.
+ * \details ITM_NULL_PTR configuration, invalid port, zero SWO clock.
  *
  * \par Expected results
  * - ITM_REQUEST_ERROR, RCC not called, ITM stays disabled.
@@ -205,7 +205,7 @@ void Ut_Itm_Init_InvalidConfig_ReturnsError( void )
 {
     itm_Config_t config = Ut_Itm_Get_Config( ITM_PORT_CNT, UT_ITM_SWO_CLK_HZ );
 
-    TEST_ASSERT_EQUAL( ITM_REQUEST_ERROR, Itm_Init( NULL ) );
+    TEST_ASSERT_EQUAL( ITM_REQUEST_ERROR, Itm_Init( ITM_NULL_PTR ) );
     TEST_ASSERT_EQUAL( ITM_REQUEST_ERROR, Itm_Init( &config ) );
 
     config = Ut_Itm_Get_Config( ITM_PORT_0, 0u );
@@ -226,7 +226,7 @@ void Ut_Itm_Init_RccError_ReturnsError( void )
 {
     itm_Config_t config = Ut_Itm_Get_Config( ITM_PORT_0, UT_ITM_SWO_CLK_HZ );
 
-    Rcc_Get_ClkBusClk_ExpectAndReturn( RCC_CLK_BUS_AHB1, NULL, RCC_REQUEST_ERROR );
+    Rcc_Get_ClkBusClk_ExpectAndReturn( RCC_CLK_BUS_AHB1, ITM_NULL_PTR, RCC_REQUEST_ERROR );
     Rcc_Get_ClkBusClk_IgnoreArg_clkBusFreq();
 
     TEST_ASSERT_EQUAL( ITM_REQUEST_ERROR, Itm_Init( &config ) );
@@ -470,7 +470,7 @@ static void Ut_Itm_Expect_CoreClk( rcc_FreqHz_t coreClk )
 
     coreClkRet = coreClk;
 
-    Rcc_Get_ClkBusClk_ExpectAndReturn( RCC_CLK_BUS_AHB1, NULL, RCC_REQUEST_OK );
+    Rcc_Get_ClkBusClk_ExpectAndReturn( RCC_CLK_BUS_AHB1, ITM_NULL_PTR, RCC_REQUEST_OK );
     Rcc_Get_ClkBusClk_IgnoreArg_clkBusFreq();
     Rcc_Get_ClkBusClk_ReturnThruPtr_clkBusFreq( &coreClkRet );
 }
