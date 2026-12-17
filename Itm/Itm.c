@@ -560,24 +560,19 @@ static itm_RequestState_t Itm_Wait_PortReady( itm_Port_t itmPort )
         ( 0u           != ( ITM->TCR & ITM_TCR_ITMENA_Msk )      ) &&
         ( 0u           != ( ITM->TER & ITM_PORT_MSK( itmPort ) ) )    )
     {
-        uint32_t        timeout    = ITM_TIMEOUT_RAW;
-        itm_FlagState_t readyState = Itm_Get_PortReady( itmPort );
+        for( uint32_t iterationCnt = 0u; ITM_TIMEOUT_RAW >= iterationCnt; iterationCnt++ )
+        {
+            const itm_FlagState_t portReady = Itm_Get_PortReady( itmPort );
 
-        while( ( ITM_FLAG_INACTIVE == readyState ) &&
-               ( 0u                <  timeout    )    )
-        {
-            timeout--;
-            readyState = Itm_Get_PortReady( itmPort );
-        }
-
-        if( ITM_FLAG_ACTIVE == readyState )
-        {
-            retState = ITM_REQUEST_OK;
-        }
-        else
-        {
-            /* Port FIFO not free in time */
-            retState = ITM_REQUEST_ERROR;
+            if( ITM_FLAG_ACTIVE == portReady )
+            {
+                retState = ITM_REQUEST_OK;
+                break;
+            }
+            else
+            {
+                /* Port FIFO is not free yet */
+            }
         }
     }
     else
