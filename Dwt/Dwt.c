@@ -127,30 +127,54 @@ dwt_RequestState_t Dwt_Init( dwt_Config_t * const config )
         {
             regVal |= DWT_CTRL_CYCCNTENA_Msk;
         }
+        else
+        {
+            /* No action required */
+        }
 
         if( DWT_FUNCTION_ACTIVE == config->CpiCounterState )
         {
             regVal |= DWT_CTRL_CPIEVTENA_Msk;
+        }
+        else
+        {
+            /* No action required */
         }
 
         if( DWT_FUNCTION_ACTIVE == config->ExceptionCounterState )
         {
             regVal |= DWT_CTRL_EXCEVTENA_Msk;
         }
+        else
+        {
+            /* No action required */
+        }
 
         if( DWT_FUNCTION_ACTIVE == config->SleepCounterState )
         {
             regVal |= DWT_CTRL_SLEEPEVTENA_Msk;
+        }
+        else
+        {
+            /* No action required */
         }
 
         if( DWT_FUNCTION_ACTIVE == config->LoadStoreCounterState )
         {
             regVal |= DWT_CTRL_LSUEVTENA_Msk;
         }
+        else
+        {
+            /* No action required */
+        }
 
         if( DWT_FUNCTION_ACTIVE == config->FoldCounterState )
         {
             regVal |= DWT_CTRL_FOLDEVTENA_Msk;
+        }
+        else
+        {
+            /* No action required */
         }
 
         DWT->CTRL = regVal;
@@ -184,6 +208,10 @@ void Dwt_Deinit( void )
     if( 0u == ( ITM->TCR & ITM_TCR_ITMENA_Msk ) )
     {
         CoreDebug->DEMCR &= ~CoreDebug_DEMCR_TRCENA_Msk;
+    }
+    else
+    {
+        /* No action required */
     }
 }
 

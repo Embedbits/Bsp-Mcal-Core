@@ -97,7 +97,7 @@ void Ut_Dwt_Task_NoRegisterAccess( void )
  *
  * \par Expected results
  * - DWT_REQUEST_OK, only cycle counter active.
- * - NULL pointer: DWT_REQUEST_ERROR.
+ * - DWT_NULL_PTR pointer: DWT_REQUEST_ERROR.
  */
 void Ut_Dwt_Get_DefaultConfig_CycleCounterOnly( void )
 {
@@ -112,20 +112,20 @@ void Ut_Dwt_Get_DefaultConfig_CycleCounterOnly( void )
     TEST_ASSERT_EQUAL( DWT_FUNCTION_INACTIVE, config.LoadStoreCounterState );
     TEST_ASSERT_EQUAL( DWT_FUNCTION_INACTIVE, config.FoldCounterState );
 
-    TEST_ASSERT_EQUAL( DWT_REQUEST_ERROR, Dwt_Get_DefaultConfig( NULL ) );
+    TEST_ASSERT_EQUAL( DWT_REQUEST_ERROR, Dwt_Get_DefaultConfig( DWT_NULL_PTR ) );
 }
 
 /* ============================ INITIALIZATION ============================== */
 
 /**
- * \brief   Dwt_Init() with NULL configuration fails.
+ * \brief   Dwt_Init() with DWT_NULL_PTR configuration fails.
  *
  * \par Expected results
  * - DWT_REQUEST_ERROR, no register is changed.
  */
 void Ut_Dwt_Init_NullConfig_ReturnsError( void )
 {
-    TEST_ASSERT_EQUAL( DWT_REQUEST_ERROR, Dwt_Init( NULL ) );
+    TEST_ASSERT_EQUAL( DWT_REQUEST_ERROR, Dwt_Init( DWT_NULL_PTR ) );
 
     TEST_ASSERT_EQUAL_HEX32( 0u, CoreDebug->DEMCR );
     TEST_ASSERT_EQUAL_HEX32( 0u, DWT->CTRL );
