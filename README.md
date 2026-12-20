@@ -7,6 +7,9 @@ coherent subsystem. It bundles the two MCAL modules:
 - DWT – performance counters  
 - ITM – trace stimulus ports  
 
+`CoreSync` (`CoreSync_Lib`) synchronizes the start of the cores of a multi-core MCU, see
+[CoreSync/README.md](CoreSync/README.md).
+
 The STM32H7 branch covers all STM32H7 lines incl. STM32H7R3 / H7R7 / H7S3 / H7S7 (Ral family STM32H7RS). ITM enables
 the trace clock (TRACECLKEN) and the debug clock (DBGCKEN) of STM32H7R / H7S DBGMCU instead of the trace port and
 D1 / D3 debug clocks.  
@@ -16,6 +19,8 @@ D1 / D3 debug clocks.
 ## 🧩 Architecture Overview
 ```
 Core/
+ ├── CoreSync/
+ │   └── Tests/ (UnitTests, IntegrationTests)
  ├── Dwt/
  │   └── Tests/ (UnitTests, IntegrationTests)
  ├── Itm/

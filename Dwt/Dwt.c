@@ -87,9 +87,6 @@
 
 /* ========================== EXPORTED VARIABLES ============================ */
 
-/** CMSIS core clock of the core in Hz, maintained by the Rcc module */
-extern uint32_t SystemCoreClock;
-
 /* =========================== LOCAL VARIABLES ============================== */
 
 /* ========================= EXPORTED FUNCTIONS ============================= */
@@ -319,7 +316,7 @@ dwt_CounterValue_t Dwt_Get_CycleCounter( void )
  *                     otherwise \ref DWT_FUNCTION_INACTIVE
  *
  * \return \ref DWT_REQUEST_OK if the state was filled, otherwise
- *         \ref DWT_REQUEST_ERROR (NULL pointer)
+ *         \ref DWT_REQUEST_ERROR (DWT_NULL_PTR pointer)
  */
 dwt_RequestState_t Dwt_Get_State( dwt_FunctionState_t * const state )
 {
@@ -358,7 +355,7 @@ dwt_RequestState_t Dwt_Get_State( dwt_FunctionState_t * const state )
  * \param freq [out]: Frequency of the cycle counter in Hz
  *
  * \return \ref DWT_REQUEST_OK if the frequency was filled, otherwise
- *         \ref DWT_REQUEST_ERROR (NULL pointer, cycle counter does not run or
+ *         \ref DWT_REQUEST_ERROR (DWT_NULL_PTR pointer, cycle counter does not run or
  *         core clock unknown)
  */
 dwt_RequestState_t Dwt_Get_CycleFrequency( dwt_Frequency_Hz_t * const freq )
@@ -395,7 +392,7 @@ dwt_RequestState_t Dwt_Get_CycleFrequency( dwt_Frequency_Hz_t * const freq )
  * \param elapsed    [out]: Elapsed time in microseconds
  *
  * \return \ref DWT_REQUEST_OK if the time was filled, otherwise
- *         \ref DWT_REQUEST_ERROR (NULL pointer or cycle counter does not run)
+ *         \ref DWT_REQUEST_ERROR (DWT_NULL_PTR pointer or cycle counter does not run)
  */
 dwt_RequestState_t Dwt_Get_ElapsedTime_us( dwt_CounterValue_t startCycle, dwt_Time_us_t * const elapsed )
 {

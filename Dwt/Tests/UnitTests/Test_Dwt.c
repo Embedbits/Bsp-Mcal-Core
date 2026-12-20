@@ -134,7 +134,7 @@ void Ut_Dwt_Task_NoRegisterAccess( void )
  *
  * \par Expected results
  * - DWT_REQUEST_OK, only cycle counter active.
- * - NULL pointer: DWT_REQUEST_ERROR.
+ * - DWT_NULL_PTR pointer: DWT_REQUEST_ERROR.
  */
 void Ut_Dwt_Get_DefaultConfig_CycleCounterOnly( void )
 {
@@ -149,20 +149,20 @@ void Ut_Dwt_Get_DefaultConfig_CycleCounterOnly( void )
     TEST_ASSERT_EQUAL( DWT_FUNCTION_INACTIVE, config.LoadStoreCounterState );
     TEST_ASSERT_EQUAL( DWT_FUNCTION_INACTIVE, config.FoldCounterState );
 
-    TEST_ASSERT_EQUAL( DWT_REQUEST_ERROR, Dwt_Get_DefaultConfig( NULL ) );
+    TEST_ASSERT_EQUAL( DWT_REQUEST_ERROR, Dwt_Get_DefaultConfig( DWT_NULL_PTR ) );
 }
 
 /* ============================ INITIALIZATION ============================== */
 
 /**
- * \brief   Dwt_Init() with NULL configuration fails.
+ * \brief   Dwt_Init() with DWT_NULL_PTR configuration fails.
  *
  * \par Expected results
  * - DWT_REQUEST_ERROR, no register is changed.
  */
 void Ut_Dwt_Init_NullConfig_ReturnsError( void )
 {
-    TEST_ASSERT_EQUAL( DWT_REQUEST_ERROR, Dwt_Init( NULL ) );
+    TEST_ASSERT_EQUAL( DWT_REQUEST_ERROR, Dwt_Init( DWT_NULL_PTR ) );
 
     TEST_ASSERT_EQUAL_HEX32( 0u, CoreDebug->DEMCR );
     TEST_ASSERT_EQUAL_HEX32( 0u, DWT->CTRL );
@@ -394,7 +394,7 @@ static void UtDwt_Start_CycleCounter( void )
  * \brief   Dwt_Get_State() reports whether the cycle counter runs.
  *
  * \par Expected results
- * - NULL pointer: DWT_REQUEST_ERROR.
+ * - DWT_NULL_PTR pointer: DWT_REQUEST_ERROR.
  * - Before init, with TRCENA only, or with CYCCNTENA only: INACTIVE.
  * - After init with the cycle counter: ACTIVE.
  * - After Dwt_Deinit(): INACTIVE.
@@ -404,7 +404,7 @@ void Ut_Dwt_Get_State_ReportsCycleCounter( void )
 {
     dwt_FunctionState_t state = DWT_FUNCTION_ACTIVE;
 
-    TEST_ASSERT_EQUAL( DWT_REQUEST_ERROR, Dwt_Get_State( NULL ) );
+    TEST_ASSERT_EQUAL( DWT_REQUEST_ERROR, Dwt_Get_State( DWT_NULL_PTR ) );
 
     TEST_ASSERT_EQUAL( DWT_REQUEST_OK, Dwt_Get_State( &state ) );
     TEST_ASSERT_EQUAL( DWT_FUNCTION_INACTIVE, state );
@@ -435,7 +435,7 @@ void Ut_Dwt_Get_State_ReportsCycleCounter( void )
  * \brief   Dwt_Get_CycleFrequency() returns the core clock.
  *
  * \par Expected results
- * - NULL pointer: DWT_REQUEST_ERROR.
+ * - DWT_NULL_PTR pointer: DWT_REQUEST_ERROR.
  * - Counter not running: DWT_REQUEST_ERROR, output unchanged.
  * - Counter running: frequency = SystemCoreClock (also after its change).
  * - SystemCoreClock = 0: DWT_REQUEST_ERROR.
@@ -449,7 +449,7 @@ void Ut_Dwt_Get_CycleFrequency_ReturnsCoreClock( void )
 
     UtDwt_Start_CycleCounter();
 
-    TEST_ASSERT_EQUAL( DWT_REQUEST_ERROR, Dwt_Get_CycleFrequency( NULL ) );
+    TEST_ASSERT_EQUAL( DWT_REQUEST_ERROR, Dwt_Get_CycleFrequency( DWT_NULL_PTR ) );
 
     TEST_ASSERT_EQUAL( DWT_REQUEST_OK, Dwt_Get_CycleFrequency( &freq ) );
     TEST_ASSERT_EQUAL_UINT32( UT_DWT_CORE_CLOCK_HZ, freq );
@@ -533,7 +533,7 @@ void Ut_Dwt_Get_ElapsedTime_HandlesWrapAround( void )
  *
  * \par Expected results
  * - Counter not running: DWT_REQUEST_ERROR, output unchanged.
- * - NULL pointer: DWT_REQUEST_ERROR.
+ * - DWT_NULL_PTR pointer: DWT_REQUEST_ERROR.
  * - The counter and CTRL are not changed by the call.
  */
 void Ut_Dwt_Get_ElapsedTime_Errors( void )
@@ -546,7 +546,7 @@ void Ut_Dwt_Get_ElapsedTime_Errors( void )
     UtDwt_Start_CycleCounter();
     DWT->CYCCNT = UT_DWT_CYCCNT_PRESET;
 
-    TEST_ASSERT_EQUAL( DWT_REQUEST_ERROR, Dwt_Get_ElapsedTime_us( 0u, NULL ) );
+    TEST_ASSERT_EQUAL( DWT_REQUEST_ERROR, Dwt_Get_ElapsedTime_us( 0u, DWT_NULL_PTR ) );
 
     TEST_ASSERT_EQUAL( DWT_REQUEST_OK, Dwt_Get_ElapsedTime_us( 0u, &elapsed ) );
     TEST_ASSERT_EQUAL_UINT32( UT_DWT_CYCCNT_PRESET, DWT->CYCCNT );
